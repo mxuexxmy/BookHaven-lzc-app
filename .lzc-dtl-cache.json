@@ -1,0 +1,47 @@
+{
+  "name": "BookHaven",
+  "package": "xyz.mxue.bookhaven",
+  "description": "BookHaven 扫描并管理您本地的 EPUB 电子书库，并允许您在任何设备上阅读和下载电子书，界面时尚、现代、响应迅速。",
+  "homepage": "https://github.com/HrBingR/BookHaven",
+  "author": "HrBingR",
+  "app_features": [],
+  "subdomain": "bookhaven",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "redis_6379_6379": {
+      "use": false
+    },
+    "bookhaven_${APP_PORT}_${APP_PORT}": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_mysql_latest": {
+    "originalImage": "mysql:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/mysql:bdc7c5e6ce679435",
+    "timestamp": "2025-03-16T02:55:10.307Z"
+  },
+  "mysql_volume_/var/lib/mysql_action": "emptyDir",
+  "mysql_volume_/var/lib/mysql_location": "app_data",
+  "image_redis_latest": {
+    "originalImage": "redis:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/redis:7f346df9cd82ade3",
+    "timestamp": "2025-03-16T02:56:37.668Z"
+  },
+  "image_hrbingr_bookhaven_latest": {
+    "originalImage": "hrbingr/bookhaven:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/hrbingr/bookhaven:9f02c1ac8c40f539",
+    "timestamp": "2025-03-16T02:57:54.736Z"
+  },
+  "bookhaven_volume_/ebooks_action": "emptyDir",
+  "bookhaven_volume_/ebooks_location": "app_data"
+}

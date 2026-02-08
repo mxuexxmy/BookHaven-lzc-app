@@ -1,0 +1,73 @@
+lzc-sdk-version: "0.1"
+name: BookHaven
+package: xyz.mxue.bookhaven
+version: 0.0.1
+description: BookHaven 扫描并管理您本地的 EPUB 电子书库，并允许您在任何设备上阅读和下载电子书，界面时尚、现代、响应迅速。
+homepage: https://github.com/HrBingR/BookHaven
+author: HrBingR
+application:
+  subdomain: bookhaven
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://bookhaven.xyz.mxue.bookhaven.lzcapp:5000/
+services:
+  mysql:
+    image: registry.lazycat.cloud/mxuexxmy/library/mysql:bdc7c5e6ce679435
+    environment:
+      - MYSQL_ROOT_PASSWORD=lazycatcloud
+      - MYSQL_DATABASE=epub_library
+      - MYSQL_USER=epub_user
+      - MYSQL_PASSWORD=lazycatcloud
+    binds:
+      - /lzcapp/var/mysql:/var/lib/mysql
+    health_check:
+      test:
+        - CMD
+        - mysqladmin
+        - ping
+        - -h
+        - localhost
+  redis:
+    image: registry.lazycat.cloud/mxuexxmy/library/redis:7f346df9cd82ade3
+  bookhaven:
+    image: registry.lazycat.cloud/mxuexxmy/hrbingr/bookhaven:9f02c1ac8c40f539
+    ports:
+      - "5000:5000"
+    environment:
+      - BASE_DIRECTORY=/ebooks
+      - BASE_URL=
+      - SECRET_KEY=lazycatcloud
+      - ADMIN_EMAIL=
+      - ADMIN_PASS=
+      - ADMIN_RESET=false
+      - UI_BASE_COLOR=green
+      - WRITE_TO_EPUB=false
+      - CF_ACCESS_AUTH=false
+      - OIDC_ENABLED=false
+      - OIDC_AUTO_REGISTER_USER=false
+      - OIDC_AUTO_LINK_USER=false
+      - LOG_LEVEL=INFO
+      - APP_PORT=5000
+      - ENABLE_HTTPS=false
+      - RATE_LIMITER_ENABLED=true
+      - SCHEDULER_ENABLED=true
+      - PERIODIC_SCAN_INTERVAL=10
+      - DB_TYPE=mysql
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=epub_library
+      - DB_USER=epub_user
+      - DB_PASSWORD=lazycatcloud
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_LIMITER_DB=0
+      - REDIS_SCHEDULER_DB=5
+    depends_on:
+      - mysql
+      - redis
+    binds:
+      - /lzcapp/var/ebooks:/ebooks
